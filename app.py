@@ -1,7 +1,7 @@
 
 import os
 
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, render_template
 from flask_cors import CORS
 from dotenv import load_dotenv
 from google import genai
@@ -10,14 +10,7 @@ load_dotenv()
 
 app = Flask(__name__)
 
-CORS(app, resources={
-    r"/api/*": {
-        "origins": [
-            "http://127.0.0.1:5500",
-            "http://localhost:5500"
-        ]
-    }
-})
+CORS(app)
 
 api_key = os.getenv("GEMINI_API_KEY")
 
@@ -44,10 +37,7 @@ Instructions:
 
 @app.route("/")
 def home():
-    return jsonify({
-        "status": "success",
-        "message": "EduBot backend is running!"
-    })
+    return render_template("index.html")
 
 
 @app.route("/api/health", methods=["GET"])
@@ -64,7 +54,7 @@ def chat():
 
     if client is None:
         return jsonify({
-            "error": "Gemini API key missing. Check .env file."
+            "error": "Gemini API key missing. Check Render Environment Variables."
         }), 500
 
     data = request.get_json(silent=True) or {}
@@ -78,18 +68,17 @@ def chat():
         }), 400
 
     try:
-
         prompt_parts = [SYSTEM_PROMPT]
 
         for item in history[-20:]:
             role = item.get("role", "")
-            text = item.get("text", "")
+            message_text = item.get("text", "")
 
             if role == "user":
-                prompt_parts.append(f"Student: {text}")
+                prompt_parts.append(f"Student: {message_text}")
 
             elif role == "assistant":
-                prompt_parts.append(f"EduBot: {text}")
+                prompt_parts.append(f"EduBot: {message_text}")
 
         prompt_parts.append(f"Student: {question}")
         prompt_parts.append("EduBot:")
@@ -114,7 +103,6 @@ def chat():
         })
 
     except Exception as error:
-
         print("Gemini API error:", str(error))
 
         return jsonify({
@@ -123,11 +111,10 @@ def chat():
 
 
 if __name__ == "__main__":
-
-    print("Starting EduBot Backend...")
+    port = int(os.environ.get("PORT", 5000))
 
     app.run(
-        host="127.0.0.1",
-        port=5000,
-        debug=True
+        host="0.0.0.0",
+        port=port,
+        debug=False
     )
