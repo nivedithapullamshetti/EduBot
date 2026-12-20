@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduBot | AI Learning Assistant</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-header">
+            <div class="logo">E</div>
+            <span>EduBot</span>
+            <button class="close-sidebar" onclick="toggleSidebar()">×</button>
+        </div>
+
+        <button class="new-chat" onclick="newChat()">
+            <span>＋</span> New chat
+        </button>
+
+        <div class="sidebar-label">YOUR LEARNING</div>
+
+        <div class="sidebar-menu">
+            <button onclick="newChat()">✎ &nbsp; New conversation</button>
+        </div>
+
+        <div class="history-heading">RECENT CHATS</div>
+
+        <div class="history-list" id="historyList"></div>
+
+        <div class="sidebar-bottom">
+            <div class="profile-avatar">E</div>
+            <div>
+                <strong>EduBot</strong>
+                <small>AI Learning Assistant</small>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button class="menu-button" onclick="toggleSidebar()">☰</button>
+
+            <div class="topbar-title">
+                EduBot <span>⌄</span>
+            </div>
+
+            <div class="topbar-right">
+                <span class="online-dot"></span>
+                <span>Online</span>
+            </div>
+
+        </header>
+
+
+        <!-- CHAT AREA -->
+        <section class="chat-area" id="chatArea">
+
+            <div class="welcome-screen" id="welcomeScreen">
+
+                <div class="welcome-logo">E</div>
+
+                <h1>What can I help you learn?</h1>
+
+                <p>
+                    Your personal AI learning assistant.
+                    Ask questions, explore concepts and learn something new.
+                </p>
+
+                <div class="suggestion-grid">
+
+                    <button onclick="quickMessage('Explain Python programming from basics')">
+                        <span>⌨</span>
+                        <strong>Learn programming</strong>
+                        <small>Understand coding concepts</small>
+                    </button>
+
+                    <button onclick="quickMessage('Explain Machine Learning with examples')">
+                        <span>✧</span>
+                        <strong>Explore AI & ML</strong>
+                        <small>Learn artificial intelligence</small>
+                    </button>
+
+                    <button onclick="quickMessage('Help me prepare for my exams')">
+                        <span>▤</span>
+                        <strong>Exam preparation</strong>
+                        <small>Study topics step by step</small>
+                    </button>
+
+                    <button onclick="quickMessage('Explain data structures with examples')">
+                        <span>◈</span>
+                        <strong>Understand concepts</strong>
+                        <small>Learn with examples</small>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="messages" id="messages"></div>
+
+        </section>
+
+
+        <!-- MESSAGE COMPOSER -->
+        <footer class="composer-section">
+
+            <form class="composer" id="chatForm">
+
+                <input
+                    type="text"
+                    id="userInput"
+                    placeholder="Ask anything..."
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit" class="send-button" aria-label="Send message">
+                    ↑
+                </button>
+
+            </form>
+
+            <p class="disclaimer">
+                EduBot can make mistakes. Verify important information.
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.6/purify.min.js"></script>
+<script src="../static/script.js"></script>
+
+</body>
+</html>
